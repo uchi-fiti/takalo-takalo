@@ -43,3 +43,20 @@ $router->get("/showHome/@id:[0-9]+", [HomeController::class, 'showHome']);
 $router->get("/showUserDashboard/@id:[0-9]+", [UserController::class, 'showDashboard']);
 $router->get("/proposeExchange/@id:[0-9]+", [ObjectController::class, 'proposeExchange']);
 $router->get("/exchange/@id_object_to:[0-9]+/@id_object_from:[0-9]+", [ObjectController::class, 'exchange']);
+$router->get("/backoffice", [BackOfficeController::class, 'renderAdminLog']);
+$router->post("/backoffice/main", [BackOfficeController::class, 'verifyIfAdminLogin']);
+// Delete category (expects POST with 'id')
+$router->post("/backoffice/category/delete", [BackOfficeController::class, 'deleteCategory']);
+// Add category form
+$router->get("/backoffice/category/add", [BackOfficeController::class, 'renderAddCategory']);
+$router->post("/backoffice/category/add", [BackOfficeController::class, 'postAddCategory']);
+
+// Edit category
+$router->get("/backoffice/category/edit", [BackOfficeController::class, 'renderEditCategory']);
+$router->post("/backoffice/category/edit", [BackOfficeController::class, 'postEditCategory']);
+
+// Statistics
+$router->get("/backoffice/statistics", [BackOfficeController::class, 'renderStatistics']);
+
+
+$router->get("/home/exchanges", [HomeController::class, 'renderExchanges']);

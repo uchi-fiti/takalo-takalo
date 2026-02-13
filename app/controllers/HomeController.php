@@ -13,6 +13,10 @@ class HomeController {
         $objects = $repo->findAllExceptOwners($id);
         Flight::render("home", ['objects' => $objects]);
     }
+
+    public function renderExchanges(){
+        Flight::render("echanges");
+    }
 }
 
 
