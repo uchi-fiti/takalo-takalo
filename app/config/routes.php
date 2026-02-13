@@ -5,6 +5,7 @@ use app\controllers\AuthController;
 use app\controllers\HomeController;
 use app\controllers\UserController;
 use app\controllers\ObjectController;
+use app\controllers\BackOfficeController;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
